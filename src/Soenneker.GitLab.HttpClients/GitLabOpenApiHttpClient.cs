@@ -11,7 +11,6 @@ using Soenneker.Utils.HttpClientCache.Abstract;
 
 namespace Soenneker.GitLab.HttpClients;
 
-/// <inheritdoc cref="IGitLabOpenApiHttpClient" />
 public sealed class GitLabOpenApiHttpClient : IGitLabOpenApiHttpClient
 {
     private readonly IHttpClientCache _httpClientCache;
@@ -48,9 +47,6 @@ public sealed class GitLabOpenApiHttpClient : IGitLabOpenApiHttpClient
         }, cancellationToken);
     }
 
-    /// <summary>
-    /// Releases resources used by the current instance.
-    /// </summary>
     private static string CreateCacheKey()
     {
         Span<byte> bytes = stackalloc byte[16];
@@ -63,10 +59,6 @@ public sealed class GitLabOpenApiHttpClient : IGitLabOpenApiHttpClient
         _httpClientCache.RemoveSync(_cacheKey);
     }
 
-    /// <summary>
-    /// Asynchronously releases resources used by the current instance.
-    /// </summary>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public ValueTask DisposeAsync()
     {
         return _httpClientCache.Remove(_cacheKey);
